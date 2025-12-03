@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -shared -Wl,-soname,libChip8Lib.so -o libChip8Lib.so CMakeFiles/Chip8Lib.dir/src/chip8.cpp.o  -Wl,-rpath,/usr/local/lib /usr/local/lib/libSDL3.so.0.3.3 

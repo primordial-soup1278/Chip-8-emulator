@@ -1,0 +1,4 @@
+/mnt/c/Users/jayde/Desktop/projects/Chip-8-emulator/build/CMakeFiles/Chip8Lib.dir
+/mnt/c/Users/jayde/Desktop/projects/Chip-8-emulator/build/CMakeFiles/CHIP8.dir
+/mnt/c/Users/jayde/Desktop/projects/Chip-8-emulator/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/jayde/Desktop/projects/Chip-8-emulator/build/CMakeFiles/rebuild_cache.dir
