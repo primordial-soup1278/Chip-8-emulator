@@ -7,6 +7,8 @@
 #include <string.h>
 #ifndef CHIP8_H
 #define CHIP8_H
+#define VIDEO_WIDTH 64
+#define VIDEO_HEIGHT 32
 
 constexpr uint32_t START_ROM_ADDRESS = 0x200;
 constexpr uint32_t FONTSET_START_ADDRESS = 0x50;
@@ -31,7 +33,6 @@ uint8_t fontset[FONTSET_SIZE] =
 	0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
 	0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 };
-
 class chip8 {
 private:
     std::default_random_engine randGen;
@@ -40,11 +41,12 @@ private:
     uint8_t memory[4096]{};
     uint16_t pc{};
     uint16_t stack[16]{};
+    uint16_t index{};
     uint8_t sp{};
     uint8_t delayTimer{};
     uint8_t soundTimer{};
     uint8_t keypad[16]{};
-    uint32_t video[64 * 32]{};
+    uint32_t video[VIDEO_WIDTH * VIDEO_HEIGHT]{};
     uint16_t opcode{};
 public:
     chip8();
@@ -65,9 +67,9 @@ public:
     void OP_8XY1(); // OR Vx, Vy set Vx = Vx OR Vy
     void OP_8XY2(); // AND Vx, Vy set Vx = Vx and Vy
     void OP_8XY3(); // XOR Vx, Vy set Vx = Vx XOR Vy
-    void OP_8XY4(); // ADD Vx, Vy set Vx = V  
+    void OP_8XY4(); // ADD Vx, Vy set Vx = Vx + Vy set Vf = carry
     void OP_8XY5(); // SUB Vx, Vy set Vx = Vx - Vy
-    void OP_8XY6(); // SHR Vx {, Vy} set Vx
+    void OP_8XY6(); // SHR Vx {, Vy} set Vx = Vy SHR 1
     void OP_8XY7(); // SUBN Vx, Vy set Vx = Vy - Vx
     void OP_8XYE(); // SHL Vx {, Vy} set V
     void OP_9XY0(); // SNE Vx, Vy skip next instruction if Vx != Vy
